@@ -1,0 +1,7 @@
+.openai/
+.env
+.env.*
+node_modules/
+*.deploy.tar
+Thumbs.db
+.DS_Store

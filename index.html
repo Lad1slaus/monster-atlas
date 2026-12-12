@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f5">
+  <title>Monster Atlas — фанатский гид по Monster Energy</title>
+  <meta name="description" content="32 вкуса Monster Energy с фотографиями, заметками о дизайне и данными о кофеине. Сравнение напитков, история бренда и гид по пяти сериям.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/fonts/anton.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/cover.webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="logo.css">
+  <link rel="stylesheet" href="collection.css">
+  <script defer src="drinks.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="collection.js"></script>
+  <script defer src="atlas.js"></script>
+  <script defer src="logo.js"></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.6 12.6C-2.3 6.5 5.6-1.8 12 5.1c6.4-6.9 14.3 1.4 8.4 7.5Z"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(15 12 12)"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 8h.1m7.8 0h.1m-4 4h.1M8 16h.1m7.8 0h.1" stroke-width="2.8"/></g></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx=".8"/><rect x="14" y="3" width="7" height="7" rx=".8"/><rect x="3" y="14" width="7" height="7" rx=".8"/><rect x="14" y="14" width="7" height="7" rx=".8"/></symbol>
+    <symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.4"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2.3"/><circle cx="16" cy="17" r="2.3"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 3 14h8l-1 8 11-13h-8Z"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="compare-icon" viewBox="0 0 24 24"><path d="M4 20v-9M12 20V3m8 17V7" stroke-width="3"/></symbol>
+  </svg>
+  <a href="#catalog" class="skip">Перейти к каталогу</a>
+  <header>
+    <div class="wrap header-row">
+      <a href="#top" class="brand" aria-label="Monster Atlas, в начало"><img src="assets/mark.svg" alt="" width="42" height="45"><span>Monster Atlas</span></a>
+      <nav aria-label="Меню" id="nav">
+        <a href="#catalog">Каталог</a>
+        <a href="#flavors">Карта вкусов</a>
+        <a href="#shelf">Моя полка</a>
+        <a href="#compare">Сравнение</a>
+        <a href="#guide">Серии</a>
+        <a href="#history">История</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button id="motion" aria-label="Эффекты движения" title="Эффекты движения" aria-pressed="false"><svg class="icon"><use href="#bolt"/></svg></button>
+      <button class="favorite-nav" id="saved" aria-pressed="false"><svg class="icon"><use href="#heart"/></svg><span>Избранное</span><b id="saved-count">0</b></button>
+      <button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="icon"><use href="#bars"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-label="Monster Atlas">
+      <div class="wrap cover">
+        <div class="title-block">
+          <h1><svg class="monster" viewBox="0 0 470 128" aria-hidden="true"><text x="5" y="121" font-size="134" textLength="458" lengthAdjust="spacingAndGlyphs">MONSTER</text></svg><span class="sr-only">Monster</span> <img src="assets/atlas.webp" width="530" height="165" alt="Atlas"></h1>
+        </div>
+        <div class="intro">
+          <p>Фанатский гид по Monster Energy. Сравнивай вкусы, изучай линейки и собирай свою коллекцию.</p>
+          <div class="actions">
+            <a class="btn dark" href="#catalog"><svg class="icon"><use href="#grid"/></svg>Открыть каталог</a>
+            <button class="btn outline" id="random"><svg class="icon"><use href="#dice"/></svg>Случайный вкус</button>
+          </div>
+        </div>
+        <div class="splash" aria-hidden="true"></div>
+        <img class="key-art" src="assets/cover.webp" width="1536" height="1024" alt="Zero Ultra, Original Green и Mango Loco на фоне брызг краски" fetchpriority="high">
+      </div>
+    </section>
+    <section id="catalog" class="catalog">
+      <div class="wrap">
+        <div class="catalog-top">
+          <h2><i class="streak"></i>Каталог вкусов <sup id="number">32</sup></h2>
+          <div class="tools">
+            <label class="search"><svg class="icon"><use href="#glass"/></svg><input id="search" type="search" placeholder="Найти вкус" aria-label="Найти напиток по названию или вкусу"></label>
+            <button id="filters" aria-label="Фильтры и сортировка" aria-controls="filter-opts" aria-expanded="false" title="Фильтры и сортировка"><svg class="icon"><use href="#sliders"/></svg></button>
+          </div>
+        </div>
+        <div class="series" id="series" role="group" aria-label="Фильтр по серии"></div>
+        <div id="filter-opts" hidden>
+          <label class="check"><input type="checkbox" id="sugar">Без сахара</label>
+          <label class="check"><input type="checkbox" id="flat">Без газа</label>
+          <label class="sort">Порядок
+            <select id="sort">
+              <option value="default">Выбор редакции</option>
+              <option value="name">По названию</option>
+              <option value="energy">Меньше калорий</option>
+              <option value="caf">Меньше кофеина</option>
+            </select>
+          </label>
+          <button class="reset-link" data-reset>Сбросить всё</button>
+        </div>
+        <div id="applied" hidden></div>
+        <p class="sr-only" id="status" role="status"></p>
+        <noscript>Чтобы смотреть карточки и сравнивать напитки, включи JavaScript в браузере.</noscript>
+        <div id="cards" class="cards"></div>
+        <div class="catalog-note"><p>Значения указаны на банку для рынка США. Рецептура в других странах может отличаться.</p><a href="https://www.monsterenergy.com/en-us/energy-drinks/" target="_blank" rel="noopener">Каталог Monster Energy</a></div>
+      </div>
+    </section>
+
+    <section id="flavors" class="wrap section">
+      <h2><i class="streak"></i>Карта вкусов</h2>
+      <p class="map-intro">Выбери сектор круга и найди напитки с похожими нотами из разных серий.</p>
+      <div class="map-layout">
+        <div id="taste-wheel" role="group" aria-label="Группы вкусов">
+          <div id="sectors"></div>
+          <div id="needle" aria-hidden="true"></div>
+          <button id="hub" aria-haspopup="dialog"></button>
+        </div>
+        <div class="map-copy">
+          <h3 id="family-name" aria-live="polite"></h3>
+          <p id="family-note"></p>
+          <div id="flavor-picks"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shelf">
+      <div class="wrap section">
+        <div class="shelf-heading">
+          <h2><i class="streak"></i>Моя полка</h2>
+          <div class="shelf-total"><span id="shelf-count"></span><progress id="shelf-progress" value="0" max="32" aria-label="Собрано напитков"></progress></div>
+        </div>
+        <p>Нажми на сердце или поставь звёзды в карточке. Самые высокие оценки займут первые места.</p>
+        <div id="shelf-tabs" role="group" aria-label="Какие банки показать">
+          <button data-view="all" aria-pressed="true">Вся полка</button>
+          <button data-view="hearts" aria-pressed="false">Избранное</button>
+          <button data-view="rated" aria-pressed="false">С оценкой</button>
+        </div>
+        <div id="display-case"></div>
+        <div class="shelf-foot"><span id="shelf-stats" role="status"></span><a href="#catalog">Выбрать в каталоге</a></div>
+      </div>
+    </section>
+
+    <section id="compare" class="wrap section">
+      <div class="compare-head">
+        <h2><i class="streak"></i>Сравнение</h2>
+        <div class="units" role="group" aria-label="Единицы сравнения">
+          <button data-scale="can" aria-pressed="true">На банку</button><button data-scale="100" aria-pressed="false">На 100 мл</button>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="compare-can" id="option-a"></div>
+        <span class="vs" aria-hidden="true">VS</span>
+        <div class="compare-can" id="option-b"></div>
+      </div>
+      <div id="facts" aria-live="polite"></div>
+      <p class="source-note">Объём пересчитан из американских жидких унций и округлён до миллилитра. Данные о кофеине и калорийности взяты со страниц напитков. На фото может быть другая версия этикетки, особенно у Rehab.</p>
+    </section>
+    <section id="guide">
+      <div class="wrap section guide">
+        <div>
+          <h2><i class="streak"></i>Гид по сериям</h2>
+          <p>Что скрывается за надписями на банке? Выбери серию, чтобы узнать её особенности и с каких вкусов начать знакомство.</p>
+          <div class="guide-art" id="guide-art"></div>
+        </div>
+        <div id="guide-list"></div>
+      </div>
+    </section>
+    <section id="history" class="wrap section history">
+      <div class="poster"><img src="assets/park.webp" width="1122" height="1402" loading="lazy" alt="Коллаж в стиле скейт-журнала. Скейтер в прыжке над калифорнийским скейтпарком."></div>
+      <div>
+        <h2><i class="streak"></i>История Monster</h2>
+        <ol class="timeline">
+          <li><time>2002</time><div><h3>Первая чёрная банка</h3><p>В апреле Hansen выпустила Monster Energy в банке на 16 жидких унций. Почти пол-литра, вдвое больше привычного для того времени энергетика на 8,3 унции.</p></div></li>
+          <li><time>2003</time><div><h3>Зелёный сменился голубым</h3><p>В августе появилась Lo-Carb. Вместе с версией с пониженным содержанием углеводов у оригинальной банки появился близнец с голубым логотипом.</p></div></li>
+          <li><time>2005</time><div><h3>Фруктовый эксперимент</h3><p>Вышел Khaos, ранний представитель сокового направления Monster. Сегодня в серии Juice можно найти и тропические пунши, и яблоко Фуджи.</p></div></li>
+          <li><time>2007</time><div><h3>Кофе в банке</h3><p>В линейке Java Monster соединили кофе, молоко и энергетик. Mean Bean и Loca Moca входят в серию с самого начала.</p></div></li>
+          <li><time>2012</time><div><h3>Имя бренда стало именем компании</h3><p>В январе акционеры Hansen Natural одобрили смену названия на Monster Beverage Corporation.</p></div></li>
+          <li><time>2025</time><div><h3>С гоночного шлема на этикетку</h3><p>К британскому Гран-при Ландо Норрис представил свой Monster со вкусом дыни и юдзу. В основу оформления лёг рисунок с его шлема.</p></div></li>
+        </ol>
+        <details class="sources"><summary>Источники хроники</summary>
+          <a target="_blank" rel="noopener" href="https://investors.monsterbevcorp.com/static-files/b0606558-df03-4963-8a4f-7968a90edcdb#page=17">Отчёт Hansen о запуске первых вкусов</a>
+          <a target="_blank" rel="noopener" href="https://investors.monsterbevcorp.com/static-files/bb4c1c6e-4c13-458f-8e20-a6afbb37b89f#page=5">Отчёт о форматах банок и Java Monster</a>
+          <a target="_blank" rel="noopener" href="https://investors.monsterbevcorp.com/node/8011">Сообщение о смене названия</a>
+          <a target="_blank" rel="noopener" href="https://www.monsterenergy.com/en-gb/lifestyle/8-events-7-days-1-epic-takeover/">Monster о премьере вкуса Ландо Норриса</a>
+        </details>
+      </div>
+    </section>
+    <section id="faq" class="wrap section faq">
+      <h2><i class="streak"></i>Вопросы и ответы</h2>
+      <div>
+        <details><summary>Zero Sugar и Zero Ultra — это одно и то же?</summary><p>У обоих нет сахара. Чёрная Zero Sugar повторяет сладко-солёный вкус классики, белая Zero Ultra открывает цитрусовую сторону серии Ultra. У них разное количество кофеина, 160 и 150 мг на 473 мл соответственно.</p></details>
+        <details><summary>Как найти все напитки без газа?</summary><p>Нажми на значок настроек рядом с поиском и выбери «Без газа». В подборке останутся кофейные Java и чайные Rehab. Можно одновременно задать серию или искать по вкусу.</p></details>
+        <details><summary>Почему в сравнении два режима?</summary><p>Объёмы отличаются. В американской банке Java — 444 мл, в Rehab — 458 мл, в большинстве остальных карточек — 473 мл. Режим «На банку» показывает итоговое количество, а «На 100 мл» помогает сравнить концентрацию.</p></details>
+        <details><summary>Можно ли искать по цвету банки?</summary><p>Да. Например, введи «розовый» или «бирюзовый». Поиск учитывает цвет фона и детали оформления. Можно искать и по отдельной ноте, например «лайм» или «ваниль».</p></details>
+        <details><summary>Почему моя банка отличается от картинки?</summary><p>В этом гиде собраны американские версии. Объём, рецептура, цвет язычка и рисунок могут зависеть от страны и выпуска. Для своей банки сверяй данные с этикеткой. Если коллекционируешь варианты, фотографируй также оборотную сторону с маркировкой.</p></details>
+        <details><summary>Как убрать банку с полки?</summary><p>На полке видны и избранные, и оценённые напитки. Открой банку, убери сердце и нажми «Снять оценку», если уже ставил звёзды. Удаление оценки не сбрасывает избранное.</p></details>
+        <details><summary>Где хранятся избранное и оценки?</summary><p>В этом браузере на этом устройстве. Если очистить данные сайта, полка станет пустой.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="#top" class="brand"><img src="assets/mark.svg" alt="" width="42" height="45"><span>Monster Atlas</span></a>
+      <p>Независимый фанатский проект. Фотографии банок и товарные знаки принадлежат их правообладателям. Обложка и скейт-коллаж созданы с помощью ИИ.</p>
+      <a href="#top">Наверх</a>
+    </div>
+  </footer>
+  <dialog id="logo-show" aria-label="Анимация Monster Atlas">
+    <div class="logo-ink" aria-hidden="true">
+      <div class="logo-rays"></div>
+      <div class="logo-orbit"></div>
+      <div class="logo-art">
+        <div class="logo-claw">
+          <svg viewBox="0 0 55 58" preserveAspectRatio="none">
+            <path d="M1 9 9 3 13 4 17 2 20 6 17 12 19 15 16 22 17 25 14 30 12 45 9 53 8 38 7 34 8 26 7 20 9 16 7 10Z"/>
+            <path d="M17 9 26 2 32 4 35 2 37 5 34 14 35 17 32 23 32 28 29 34 28 45 24 57 23 46 22 39 23 31 22 25 24 20 23 14 25 11 23 9Z"/>
+            <path d="M34 10 41 4 46 4 49 1 54 5 52 11 49 15 49 22 46 26 46 34 42 39 40 49 38 51 38 39 36 37 39 29 38 22 41 11 38 9Z"/>
+          </svg>
+        </div>
+        <div class="logo-type"></div>
+      </div>
+    </div>
+    <button autofocus type="button" id="skip-logo">Пропустить <svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+  </dialog>
+  <dialog id="shuffle" aria-labelledby="shuffle-title">
+    <button id="cancel-spin" aria-label="Закрыть"><svg class="icon"><use href="#cross"/></svg></button>
+    <h2 id="shuffle-title">Случайный вкус</h2>
+    <div class="slot">
+      <div id="reel" aria-hidden="true"></div>
+      <div class="strike" aria-hidden="true"></div>
+    </div>
+    <button id="skip-spin" class="btn" autofocus>Показать сразу</button>
+  </dialog>
+  <dialog id="detail" aria-labelledby="product-title">
+    <button id="close" aria-label="Закрыть" autofocus><svg class="icon"><use href="#cross"/></svg></button>
+    <div id="product"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

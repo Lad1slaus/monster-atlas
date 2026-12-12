@@ -1,0 +1,95 @@
+/* The transparent backdrop lets the opening wipe start at the actual logo. */
+#logo-show {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  background: var(--lime);
+  color: white;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+}
+#logo-show::backdrop { background: transparent }
+#logo-show:not([open]) { display: none }
+#skip-logo {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 11px 15px;
+  border: 1px solid #ffffff66;
+  border-radius: 6px;
+  font-size: .94rem;
+  font-weight: 750;
+  background: #10110fdf;
+}
+#skip-logo:hover, #skip-logo:focus-visible { background: var(--lime); color: var(--ink) }
+#skip-logo .icon { width: 18px; height: 18px }
+.logo-ink, .logo-orbit, .logo-rays, .logo-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.logo-ink {
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #323b19, #12150d 47%, #080907 80%);
+}
+.logo-ink::before, .logo-ink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.logo-ink::before {
+  background: radial-gradient(circle,#bcfa00 1.25px,transparent 1.6px) center / 7px 7px;
+  mask-image: radial-gradient(ellipse,transparent 40%,#0004 90%);
+}
+.logo-ink::after { background: url("assets/grain.png"); opacity: .065 }
+.logo-rays {
+  background: var(--lime);
+  mask: url("assets/rays.svg") center / 119% 119% no-repeat;
+  opacity: .38;
+}
+.logo-orbit img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: min(27vh, 27vw);
+  max-width: none;
+  object-fit: contain;
+}
+.logo-art { display: grid; place-content: center; justify-items: center; gap: 2vmin }
+.logo-claw { position: relative; width: min(24vh, 29vw); aspect-ratio: 55/58 }
+.logo-claw svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--lime);
+  filter: drop-shadow(0 0 6px #a6fc0066);
+}
+.logo-tip {
+  position: absolute;
+  top: 0;
+  width: 11%;
+  height: 28%;
+  background: linear-gradient(125deg, #c5ff08, white 55%, #94978c 68%, #fff);
+  clip-path: polygon(95% 0, 74% 47%, 87% 39%, 6% 100%, 23% 60%, 1% 71%);
+}
+.logo-type { width: min(52vh, 54vw); position: relative }
+.logo-type .monster { fill: var(--paper) }
+.logo-type img { position: relative; margin: -4% 0 0 -1%; width: 102%; max-width: none }
+@media (max-aspect-ratio: 4/5) {
+  .logo-orbit img { height: min(19vh, 29vw) }
+  .logo-type { width: min(51vh, 55vw) }
+}
+@media (hover:hover) {
+  html[data-fx] .brand img { transition: transform .23s cubic-bezier(.18,.75,.2,1.5) }
+  html[data-fx] .brand:hover img { transform: rotate(-11deg) scale(1.14) }
+}
